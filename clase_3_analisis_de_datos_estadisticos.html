@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase 3 · Análisis de datos estadísticos</title><style>
+:root{
+  --azul:#0f4c81; --azul-oscuro:#092f57; --celeste:#5ec5f2; --celeste2:#dff6ff;
+  --verde:#1f9d55; --rojo:#d93025; --amarillo:#f2b705; --texto:#1f2937;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#e9f8ff,#fff);color:var(--texto);line-height:1.58}
+header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,var(--azul-oscuro),var(--azul),var(--celeste));color:white;padding:18px 28px;box-shadow:0 5px 18px rgba(0,0,0,.22)}
+header h1{margin:0;font-size:27px} header p{margin:5px 0 0;font-size:15px}
+.progressWrap{height:8px;background:#cceefa}.progress{height:8px;width:0%;background:var(--amarillo);transition:.4s}
+main{max-width:1180px;margin:0 auto;padding:24px}
+.slide{background:white;border-radius:26px;padding:34px;margin:24px 0;border:1px solid #cdeeff;box-shadow:0 8px 28px rgba(15,76,129,.12)}
+h2{color:var(--azul);font-size:30px;margin-top:0} h3{color:var(--azul-oscuro)}
+.badge{display:inline-block;background:var(--celeste2);color:var(--azul-oscuro);font-weight:bold;padding:8px 14px;border-radius:30px;margin-bottom:12px;border:1px solid #a9e5fb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:#f2fbff;border-left:8px solid var(--celeste);padding:18px;border-radius:18px;min-height:110px}
+.theory{background:#fbfdff;border-left:8px solid var(--azul);padding:20px;border-radius:18px;margin:18px 0}
+.case{background:#eef8ff;border-left:8px solid var(--azul);border-radius:18px;padding:18px;margin:18px 0}
+.warning{background:#fff8dc;border-left:8px solid var(--amarillo);border-radius:18px;padding:18px;margin:18px 0}
+.question{margin-top:20px;background:#f7fbff;border:1px solid #d5edf8;border-radius:20px;padding:22px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.btn{background:white;color:var(--azul-oscuro);border:2px solid #b9e5f6;padding:13px;border-radius:14px;cursor:pointer;font-weight:bold;text-align:left;transition:.2s}
+.btn:hover{background:#eefaff;transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.feedback{display:none;margin-top:14px;padding:15px;border-radius:15px;font-weight:bold;line-height:1.45}
+.ok{background:#d8f3dc;color:#0b5d2a;border:1px solid #95d5b2}.bad{background:#fde2e1;color:#8b1e16;border:1px solid #f4a6a0}.mid{background:#fff3cd;color:#765700;border:1px solid #ffd966}
+table{width:100%;border-collapse:collapse;margin:16px 0;border-radius:14px;overflow:hidden} th,td{border:1px solid #d6eaf5;padding:12px;text-align:left;vertical-align:top} th{background:var(--azul);color:white}
+textarea,input{width:100%;padding:12px;border:1px solid #add8e8;border-radius:12px;margin:8px 0 12px;font-size:15px}
+.float{position:fixed;right:18px;bottom:18px;background:var(--celeste);color:#092f57;font-weight:bold;border-radius:50px;padding:14px 18px;box-shadow:0 5px 15px rgba(0,0,0,.25)}
+.summary{display:none;background:#eef8ff;border-left:8px solid var(--azul);padding:18px;border-radius:18px;margin-top:18px}
+@media(max-width:720px){header{text-align:center}.slide{padding:22px}.float{position:static;margin:12px auto;width:max-content}}
+</style></head><body>
+<header><h1>Clase 3 · Análisis de datos estadísticos</h1><p>Unidad Educativa Marista “Piera Grazia Bruccoleri” · Docente autora: Yurelquis Marzo Villalón · 2do BGU · Duración sugerida: 80 minutos</p></header>
+<div class="progressWrap"><div class="progress" id="progress"></div></div>
+<main>
+<section class="slide"><span class="badge">Clase 3</span><h2>📈 Tema 3: Análisis de datos estadísticos</h2>
+<p>El análisis de datos estadísticos permite comprender lo que los datos muestran. En emprendimiento, no basta con recolectar y tabular; es necesario calcular, comparar, representar y explicar los resultados para tomar decisiones.</p>
+<div class="case"><strong>Situación inicial:</strong> un grupo tiene datos de precios que los estudiantes pagarían por un producto: $1,00; $1,00; $1,25; $1,50; $2,00. Debe decidir un precio razonable.</div></section>
+
+<section class="slide"><h2>🎯 Objetivos</h2><div class="card"><strong>Objetivo general:</strong> Analizar datos estadísticos de mercado utilizando medidas de tendencia central y gráficos para orientar decisiones emprendedoras.</div><div class="grid"><div class="card"><strong>1.</strong> Diferenciar media, mediana y moda.</div><div class="card"><strong>2.</strong> Seleccionar gráficos adecuados según el dato.</div><div class="card"><strong>3.</strong> Aplicar el análisis a precio, producto y demanda.</div></div></section>
+
+<section class="slide"><h2>📚 Fundamentación teórica I: sentido del análisis estadístico</h2>
+<div class="theory"><p>Analizar datos significa estudiar los resultados para encontrar patrones, tendencias y significados. La estadística ayuda a responder preguntas como: ¿cuál opción fue la más elegida?, ¿cuál es el precio más aceptado?, ¿qué grupo tiene mayor interés?, ¿qué dato se repite?, ¿hay diferencias importantes entre segmentos?</p>
+<p>En emprendimiento, el análisis permite convertir tablas en decisiones. Una tabla puede mostrar cuántos estudiantes eligieron cada producto, pero el análisis explica qué conviene hacer con esa información. Por ejemplo, si un producto tiene alta preferencia, pero bajo precio aceptado, la decisión no es solo producirlo; también debe ajustarse el costo.</p>
+<p>Un error frecuente es creer que analizar significa hacer operaciones matemáticas sin explicar. La operación es solo una parte. El análisis completo implica calcular, comparar, representar e interpretar. Por eso, después de obtener una media o una moda, el estudiante debe explicar qué significa para el emprendimiento.</p></div></section>
+
+<section class="slide"><h2>📚 Fundamentación teórica II: media, mediana y moda</h2>
+<div class="theory"><p>La media es el promedio. Se obtiene sumando todos los valores y dividiendo para la cantidad de datos. Es útil cuando los valores son relativamente equilibrados, pero puede verse afectada por valores extremos. Por ejemplo, si casi todos pagarían un dólar y una persona dice que pagaría cinco dólares, la media puede subir y dar una impresión equivocada.</p>
+<p>La mediana es el valor central cuando los datos están ordenados. Ayuda a comprender cuál es el punto medio del conjunto. Es especialmente útil cuando hay valores extremos, porque no se afecta tanto como la media. En precios, la mediana puede ser una medida prudente para decidir.</p>
+<p>La moda es el dato que más se repite. En emprendimiento es muy útil para conocer preferencias dominantes. Si el sabor que más se repite es mora, esa información puede orientar la producción inicial. La moda es especialmente útil en datos cualitativos como colores, sabores, logos o tipos de productos.</p></div>
+<table><tr><th>Medida</th><th>Pregunta que responde</th><th>Uso emprendedor</th></tr><tr><td>Media</td><td>¿Cuál es el promedio?</td><td>Estimar precio promedio.</td></tr><tr><td>Mediana</td><td>¿Cuál es el valor central?</td><td>Evitar distorsión por valores extremos.</td></tr><tr><td>Moda</td><td>¿Qué se repite más?</td><td>Elegir preferencia dominante.</td></tr></table></section>
+
+<section class="slide"><h2>📚 Fundamentación teórica III: gráficos estadísticos</h2>
+<div class="theory"><p>Los gráficos son representaciones visuales de los datos. Permiten observar tendencias de manera rápida y comunicar resultados con claridad. Un gráfico bien elaborado debe tener título, etiquetas, datos legibles y relación con la información que se desea mostrar.</p>
+<p>El gráfico de barras compara categorías: productos, sabores, logos, cursos o preferencias. El gráfico circular muestra proporciones o porcentajes de un total. El gráfico de líneas permite observar cambios en el tiempo, como ventas semanales. El histograma agrupa datos numéricos por intervalos, como edades, precios o cantidades.</p>
+<p>La elección del gráfico no debe hacerse por estética, sino por pertinencia. Si se comparan logos, conviene gráfico de barras. Si se muestra participación porcentual, puede usarse circular. Si se analiza evolución de ventas, conviene línea. El gráfico debe facilitar la interpretación, no confundirla.</p></div>
+<div class="grid"><div class="card"><strong>Barras:</strong> compara categorías.</div><div class="card"><strong>Circular:</strong> muestra proporciones.</div><div class="card"><strong>Líneas:</strong> evidencia cambios en el tiempo.</div><div class="card"><strong>Histograma:</strong> agrupa datos numéricos.</div></div></section>
+
+<section class="slide"><h2>📚 Fundamentación teórica IV: análisis para decidir</h2>
+<div class="theory"><p>El análisis estadístico debe terminar en una decisión. Si la moda muestra el sabor más elegido, el emprendedor puede producir primero ese sabor. Si la mediana indica que el precio central es bajo, debe cuidar los costos. Si un gráfico muestra que un grupo específico tiene mayor interés, puede segmentar la estrategia.</p>
+<p>También es importante comparar los datos con la realidad del proyecto. Puede que los estudiantes prefieran un producto, pero su elaboración sea muy costosa. En ese caso, el análisis debe integrar preferencias, costos, recursos y posibilidades reales. La estadística no decide sola; orienta al emprendedor para decidir mejor.</p>
+<p>Un buen análisis evita conclusiones exageradas. Si 40% prefiere un producto, no se puede afirmar que “todos lo quieren”. Si una muestra fue pequeña, la conclusión debe ser prudente. La calidad del análisis depende de la honestidad con los datos.</p></div></section>
+
+<section class="slide"><h2>✅ Ejemplos resueltos</h2>
+<div class="case"><strong>Ejemplo 1:</strong> Datos: 1, 1, 1, 2, 3. Media = 1,6; mediana = 1; moda = 1. El precio dominante es 1.</div>
+<div class="case"><strong>Ejemplo 2:</strong> Para elegir un logo, la moda es más útil porque identifica el más repetido.</div>
+<div class="case"><strong>Ejemplo 3:</strong> Para comparar preferencias de cuatro productos, conviene gráfico de barras.</div></section>
+
+<section class="slide"><h2>⚠️ Situaciones problematizadoras</h2>
+<div class="question"><h3>Reto 1</h3><p>Si un precio muy alto aparece una sola vez, pero la mayoría propone precios bajos, ¿qué medida ayuda a evitar distorsión?</p><div class="options"><button class="btn" onclick="answer('r1','a','a',`🟢 Correcto. La mediana reduce el efecto de valores extremos.`,`🔴 La media puede distorsionarse por valores extremos.`)">Mediana.</button>
+<button class="btn" onclick="answer('r1','b','a',`🟢 Correcto. La mediana reduce el efecto de valores extremos.`,`🔴 La media puede distorsionarse por valores extremos.`)">Nombre del producto.</button>
+<button class="btn" onclick="answer('r1','c','a',`🟢 Correcto. La mediana reduce el efecto de valores extremos.`,`🔴 La media puede distorsionarse por valores extremos.`)">Logo.</button></div><div class="feedback" id="fbr1"></div></div>
+<div class="question"><h3>Reto 2</h3><p>Si deseas saber qué logo se repite más en las respuestas, debes usar:</p><div class="options"><button class="btn" onclick="answer('r2','a','a',`🟢 Correcto. La moda identifica el dato más frecuente.`,`🔴 Para preferencia dominante, usa moda.`)">Moda.</button>
+<button class="btn" onclick="answer('r2','b','a',`🟢 Correcto. La moda identifica el dato más frecuente.`,`🔴 Para preferencia dominante, usa moda.`)">Mediana.</button>
+<button class="btn" onclick="answer('r2','c','a',`🟢 Correcto. La moda identifica el dato más frecuente.`,`🔴 Para preferencia dominante, usa moda.`)">Rango sin categorías.</button></div><div class="feedback" id="fbr2"></div></div>
+<div class="question"><h3>Reto 3</h3><p>Un gráfico circular muestra que 70% prefiere productos económicos. ¿Qué decisión es más razonable?</p><div class="options"><button class="btn" onclick="answer('r3','a','a',`🟢 Correcto. El análisis debe traducirse en estrategia.`,`🔴 Los datos deben orientar precio y presentación.`)">Diseñar una presentación de bajo costo y buena calidad.</button>
+<button class="btn" onclick="answer('r3','b','a',`🟢 Correcto. El análisis debe traducirse en estrategia.`,`🔴 Los datos deben orientar precio y presentación.`)">Subir precios sin explicación.</button>
+<button class="btn" onclick="answer('r3','c','a',`🟢 Correcto. El análisis debe traducirse en estrategia.`,`🔴 Los datos deben orientar precio y presentación.`)">Ignorar el resultado.</button></div><div class="feedback" id="fbr3"></div></div>
+</section>
+
+<section class="slide"><h2>🧪 Simulación aplicada</h2><p>Analiza datos de precio: $1,00 · $1,00 · $1,25 · $1,50 · $2,00.</p><label>Media aproximada:</label><input id="s1"><label>Mediana:</label><input id="s2"><label>Moda:</label><input id="s3"><label>Decisión de precio:</label><input id="s4"><button class="btn" onclick="reviewInputs(['s1','s2','s3','s4'],'fbSim',['media','mediana','moda','precio','1'])">Revisar simulación</button><div class="feedback" id="fbSim"></div></section>
+<section class="slide"><h2>👤 Actividad individual</h2><p>Explica qué medida usarías para decidir el logo principal y cuál usarías para definir el precio.</p><textarea id="ind" rows="5"></textarea><button class="btn" onclick="reviewText('ind','fbInd',['moda','media','mediana','precio','logo'])">Revisar respuesta</button><div class="feedback" id="fbInd"></div></section>
+<section class="slide"><h2>🤝 Actividad colaborativa</h2><p>Analicen una tabla de preferencias y propongan una decisión.</p><table><tr><th>Dato observado</th><th>Medida útil</th><th>Gráfico adecuado</th><th>Decisión</th></tr><tr><td><input></td><td><input></td><td><input></td><td><input></td></tr></table></section>
+<section class="slide"><h2>📋 Taller final</h2>
+<div class="question"><h3>Pregunta 1</h3><p>La media es:</p><div class="options"><button class="btn" onclick="answer('q1','a','a',`🟢 Correcto. La media es el promedio.`,`🔴 Revisa las medidas.`)">El promedio de los datos.</button>
+<button class="btn" onclick="answer('q1','b','a',`🟢 Correcto. La media es el promedio.`,`🔴 Revisa las medidas.`)">El dato que más se repite.</button>
+<button class="btn" onclick="answer('q1','c','a',`🟢 Correcto. La media es el promedio.`,`🔴 Revisa las medidas.`)">El valor central únicamente.</button></div><div class="feedback" id="fbq1"></div></div>
+<div class="question"><h3>Pregunta 2</h3><p>La moda permite conocer:</p><div class="options"><button class="btn" onclick="answer('q2','a','a',`🟢 Correcto. Moda = mayor frecuencia.`,`🔴 La moda se relaciona con repetición.`)">El dato más frecuente.</button>
+<button class="btn" onclick="answer('q2','b','a',`🟢 Correcto. Moda = mayor frecuencia.`,`🔴 La moda se relaciona con repetición.`)">El dato más alto.</button>
+<button class="btn" onclick="answer('q2','c','a',`🟢 Correcto. Moda = mayor frecuencia.`,`🔴 La moda se relaciona con repetición.`)">El total de encuestados.</button></div><div class="feedback" id="fbq2"></div></div>
+<div class="question"><h3>Pregunta 3</h3><p>La mediana es útil cuando:</p><div class="options"><button class="btn" onclick="answer('q3','a','a',`🟢 Correcto. La mediana reduce distorsiones.`,`🔴 Es el valor central ordenado.`)">Hay valores extremos que pueden distorsionar.</button>
+<button class="btn" onclick="answer('q3','b','a',`🟢 Correcto. La mediana reduce distorsiones.`,`🔴 Es el valor central ordenado.`)">No existen datos.</button>
+<button class="btn" onclick="answer('q3','c','a',`🟢 Correcto. La mediana reduce distorsiones.`,`🔴 Es el valor central ordenado.`)">Solo se diseña un logo.</button></div><div class="feedback" id="fbq3"></div></div>
+<div class="question"><h3>Pregunta 4</h3><p>El gráfico de barras es útil para:</p><div class="options"><button class="btn" onclick="answer('q4','a','a',`🟢 Correcto. Las barras comparan categorías.`,`🔴 Los gráficos ayudan a visualizar.`)">Comparar categorías.</button>
+<button class="btn" onclick="answer('q4','b','a',`🟢 Correcto. Las barras comparan categorías.`,`🔴 Los gráficos ayudan a visualizar.`)">Ocultar resultados.</button>
+<button class="btn" onclick="answer('q4','c','a',`🟢 Correcto. Las barras comparan categorías.`,`🔴 Los gráficos ayudan a visualizar.`)">Eliminar frecuencias.</button></div><div class="feedback" id="fbq4"></div></div>
+<div class="question"><h3>Pregunta 5</h3><p>Analizar datos sirve para:</p><div class="options"><button class="btn" onclick="answer('q5','a','a',`🟢 Correcto. El análisis orienta decisiones.`,`🔴 Los datos requieren interpretación.`)">Transformar resultados en decisiones.</button>
+<button class="btn" onclick="answer('q5','b','a',`🟢 Correcto. El análisis orienta decisiones.`,`🔴 Los datos requieren interpretación.`)">Reemplazar al cliente.</button>
+<button class="btn" onclick="answer('q5','c','a',`🟢 Correcto. El análisis orienta decisiones.`,`🔴 Los datos requieren interpretación.`)">Evitar interpretar.</button></div><div class="feedback" id="fbq5"></div></div>
+<h3>Preguntas abiertas</h3><p>1. ¿Por qué la moda puede ser útil para elegir un logo?</p><textarea></textarea><p>2. ¿Qué riesgo existe si se decide solo con el promedio?</p><textarea></textarea><button class="btn" onclick="showSummary()">Ver resultado</button><div class="summary" id="summary"></div></section>
+</main><div class="float">📊 Unidad 1 · Estadística del emprendimiento</div>
+<script>
+let score=0; let answered={};
+function answer(id,opt,correct,msgOk,msgBad,msgMid){
+  if(answered[id]) return;
+  answered[id]=true;
+  const fb=document.getElementById('fb'+id);
+  let status = (opt===correct) ? 'ok' : (msgMid && opt==='parcial' ? 'mid' : 'bad');
+  if(id.startsWith('q') && status==='ok') score++;
+  fb.style.display='block';
+  fb.className='feedback '+status;
+  fb.innerHTML = status==='ok' ? msgOk : (status==='mid' ? msgMid : msgBad);
+  updateProgress();
+}
+function reviewText(id,fbid,keywords){
+  const text=document.getElementById(id).value.trim().toLowerCase();
+  const fb=document.getElementById(fbid);
+  let hits=0; keywords.forEach(k=>{ if(text.includes(k)) hits++; });
+  fb.style.display='block';
+  if(text.length>180 && hits>=2){ fb.className='feedback ok'; fb.innerHTML='🟢 Respuesta sólida: argumentas, usas conceptos estadísticos y justificas una decisión emprendedora.'; }
+  else if(text.length>80 && hits>=1){ fb.className='feedback mid'; fb.innerHTML='🟡 Vas bien: amplía la justificación, vincula datos con decisiones y agrega un ejemplo concreto.'; }
+  else { fb.className='feedback bad'; fb.innerHTML='🔴 Respuesta insuficiente: desarrolla más el concepto, el dato utilizado y la decisión que tomarías.'; }
+  updateProgress();
+}
+function reviewInputs(ids,fbid,keywords){
+  const all=ids.map(x=>document.getElementById(x).value.trim().toLowerCase()).join(' ');
+  const fb=document.getElementById(fbid);
+  let filled=ids.filter(x=>document.getElementById(x).value.trim().length>8).length;
+  let hits=0; keywords.forEach(k=>{ if(all.includes(k)) hits++; });
+  fb.style.display='block';
+  if(filled===ids.length && hits>=2){ fb.className='feedback ok'; fb.innerHTML='🟢 Excelente: los elementos están completos y muestran relación entre datos, análisis e interpretación.'; }
+  else if(filled>=Math.ceil(ids.length/2)){ fb.className='feedback mid'; fb.innerHTML='🟡 Avance parcial: completa todos los campos y mejora la coherencia entre evidencia y decisión.'; }
+  else { fb.className='feedback bad'; fb.innerHTML='🔴 Falta desarrollo: completa más campos con datos claros, análisis y conclusiones.'; }
+  updateProgress();
+}
+function showSummary(){
+  const box=document.getElementById('summary');
+  box.style.display='block';
+  box.innerHTML='<strong>Resultado del taller de selección múltiple:</strong> '+score+'/5. Revisa la retroalimentación y refuerza la fundamentación teórica antes de continuar.';
+}
+function updateProgress(){
+  const visible=[...document.querySelectorAll('.feedback')].filter(f=>f.style.display==='block').length;
+  const total=document.querySelectorAll('.feedback').length || 1;
+  document.getElementById('progress').style.width=Math.round((visible/total)*100)+'%';
+}
+</script></body></html>
